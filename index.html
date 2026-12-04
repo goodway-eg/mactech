@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOODWAY at MACTECH Egypt 2026 – Book your VIP meeting</title>
+<meta name="description" content="Book your private meeting with GOODWAY at MACTECH Egypt 2026 – Booth 2E57, Hall 3, Egypt International Exhibition Center, 17–20 December 2026.">
+<meta name="theme-color" content="#07141f">
+<!-- Link preview in WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="GOODWAY at MACTECH Egypt 2026 – VIP meeting">
+<meta property="og:description" content="Booth 2E57 · Hall 3 · 17–20 Dec 2026 · Egypt International Exhibition Center. Choose your meeting time.">
+<meta property="og:image" content="https://goodway-eg.github.io/mactech/poster.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07141f; --card: #0d2232; --card2: #11293b; --line: #1f3a4f;
+    --green: #22c55e; --green-d: #16a34a; --green-soft: rgba(34,197,94,.12);
+    --text: #eef4f7; --muted: #9db0bd; --danger: #f87171; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh;
+    background-image: radial-gradient(900px 500px at 85% -10%, rgba(34,197,94,.18), transparent 60%),
+                      radial-gradient(700px 400px at -10% 110%, rgba(34,197,94,.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 48px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  header.top img { height: 58px; width: auto; display: block; }
+  .lang-btn { background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .lang-btn:hover { border-color: var(--green); }
+  .hero { margin: 22px 0 18px; }
+  .eyebrow { color: var(--green); font-weight: 700; letter-spacing: .08em; font-size: 13px; text-transform: uppercase; }
+  [dir=rtl] .eyebrow { letter-spacing: 0; }
+  .hero h1 { font-size: clamp(26px, 6vw, 38px); line-height: 1.2; margin: 6px 0 10px; font-weight: 800; }
+  .hero h1 span { color: var(--green); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 16px; }
+  .fact { background: rgba(13,34,50,.75); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .fact small { display: block; color: var(--muted); font-size: 12px; }
+  .fact b { font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; }
+  .card p.sub { margin: 0 0 14px; color: var(--muted); }
+  .welcome { font-size: 18px; }
+  .welcome b { color: var(--green); }
+  .days { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .day { background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; font: inherit; }
+  .day .dn { display: block; font-size: 13px; color: var(--muted); }
+  .day .dd { display: block; font-size: 22px; font-weight: 800; line-height: 1.2; }
+  .day .dm { display: block; font-size: 12px; color: var(--muted); }
+  .day .df { display: block; font-size: 11px; color: var(--green); margin-top: 2px; }
+  .day[aria-pressed=true] { border-color: var(--green); background: var(--green-soft); box-shadow: 0 0 0 1px var(--green) inset; }
+  .day:disabled { opacity: .4; cursor: default; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 16px; }
+  .slot { background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 10px 4px; font: inherit; font-weight: 700; cursor: pointer; text-align: center; }
+  .slot:hover:not(:disabled) { border-color: var(--green); }
+  .slot[aria-pressed=true] { background: var(--green); border-color: var(--green); color: #052e14; }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .slot small { display: block; font-weight: 400; font-size: 11px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  label.f span { color: var(--muted); font-weight: 400; font-size: 13px; }
+  input, select, textarea { width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+  textarea { min-height: 80px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #052e14; border: 0; border-radius: 12px; padding: 13px 18px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; width: 100%; }
+  .btn:hover { background: #2fd96b; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 700; }
+  .btn.ghost:hover { border-color: var(--green); }
+  .btn.danger { background: transparent; color: var(--danger); border: 1px solid rgba(248,113,113,.4); font-weight: 700; }
+  .actions { display: grid; gap: 10px; margin-top: 18px; }
+  .actions.two { grid-template-columns: 1fr 1fr; }
+  .summary { background: var(--green-soft); border: 1px solid rgba(34,197,94,.35); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .summary .big { font-size: 20px; font-weight: 800; }
+  .summary div { margin: 2px 0; }
+  .check { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #052e14; display: grid; place-items: center; font-size: 34px; font-weight: 800; margin: 4px auto 10px; }
+  .center { text-align: center; }
+  .err { background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.35); color: #fecaca; border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+  .spinner { width: 36px; height: 36px; border: 4px solid var(--line); border-top-color: var(--green); border-radius: 50%; animation: spin 1s linear infinite; margin: 30px auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .demo { background: #3b2f06; color: #fde68a; border: 1px solid #a16207; border-radius: 10px; padding: 8px 12px; font-size: 13px; margin-top: 14px; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer a { color: var(--muted); }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) {
+    .days { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .row2, .actions.two { grid-template-columns: 1fr; }
+    header.top img { height: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="logo.png" alt="GOODWAY">
+    <button class="lang-btn" id="langBtn" type="button" onclick="toggleLang()">العربية</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow" data-t="eyebrow"></div>
+    <h1 data-t="heroTitle"></h1>
+    <div class="facts">
+      <div class="fact"><small data-t="lblDates"></small><b data-t="valDates"></b></div>
+      <div class="fact"><small data-t="lblBooth"></small><b data-t="valBooth"></b></div>
+      <div class="fact" style="grid-column: 1 / -1"><small data-t="lblVenue"></small><b data-t="valVenue"></b></div>
+    </div>
+  </section>
+
+  <div id="demoBanner" class="demo hidden" data-t="demo"></div>
+
+  <!-- Loading -->
+  <div id="vLoading" class="card center">
+    <div class="spinner"></div>
+    <div data-t="loading"></div>
+  </div>
+
+  <!-- Error / invalid link / closed -->
+  <div id="vError" class="card hidden">
+    <h2 id="errTitle"></h2>
+    <p class="sub" id="errText"></p>
+    <div class="actions" id="errActions"></div>
+  </div>
+
+  <!-- Existing booking -->
+  <div id="vManage" class="card hidden">
+    <p class="welcome" id="manageHello"></p>
+    <h2 data-t="haveBooking"></h2>
+    <div class="summary" id="manageSummary"></div>
+    <div class="actions two">
+      <button class="btn ghost" type="button" onclick="startChange()" data-t="changeTime"></button>
+      <button class="btn danger" type="button" onclick="cancelBooking()" data-t="cancel"></button>
+    </div>
+    <div class="actions" id="manageExtra"></div>
+    <div id="manageErr" class="err hidden"></div>
+  </div>
+
+  <!-- Choose day/time -->
+  <div id="vChoose" class="card hidden">
+    <p class="welcome" id="hello"></p>
+    <h2 data-t="chooseTitle"></h2>
+    <p class="sub" id="chooseSub"></p>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+    <p class="note" id="slotNote"></p>
+    <div class="actions">
+      <button class="btn" id="toDetails" type="button" disabled onclick="showDetails()" data-t="continue"></button>
+    </div>
+  </div>
+
+  <!-- Details -->
+  <div id="vDetails" class="card hidden">
+    <h2 data-t="detailsTitle"></h2>
+    <div class="summary" id="pickSummary"></div>
+    <form id="form" onsubmit="submitBooking(event)" novalidate>
+      <div class="row2">
+        <div><label class="f" for="company" data-t="company"></label><input id="company" maxlength="150" autocomplete="organization"></div>
+        <div><label class="f" for="jobTitle" data-t="jobTitle"></label><input id="jobTitle" maxlength="150" autocomplete="organization-title"></div>
+      </div>
+      <label class="f" for="attendees" data-t="attendees"></label>
+      <select id="attendees"></select>
+      <label class="f" for="interests"><span data-t="interests"></span> <span data-t="optional"></span></label>
+      <textarea id="interests" maxlength="500"></textarea>
+      <label class="f" for="notes"><span data-t="notes"></span> <span data-t="optional"></span></label>
+      <textarea id="notes" maxlength="1000"></textarea>
+      <div id="formErr" class="err hidden"></div>
+      <div class="actions two">
+        <button class="btn ghost" type="button" onclick="show('vChoose')" data-t="back"></button>
+        <button class="btn" id="confirmBtn" type="submit" data-t="confirm"></button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Success -->
+  <div id="vDone" class="card hidden">
+    <div class="check">✓</div>
+    <h2 class="center" id="doneTitle"></h2>
+    <p class="sub center" data-t="doneSub"></p>
+    <div class="summary" id="doneSummary"></div>
+    <div class="actions two">
+      <a class="btn" id="gcal" target="_blank" rel="noopener" data-t="addGoogle"></a>
+      <button class="btn ghost" type="button" onclick="downloadIcs()" data-t="addOther"></button>
+    </div>
+    <div class="actions" id="doneExtra"></div>
+    <div class="actions two">
+      <button class="btn ghost" type="button" onclick="startChange()" data-t="changeTime"></button>
+      <button class="btn danger" type="button" onclick="cancelBooking()" data-t="cancel"></button>
+    </div>
+  </div>
+
+  <!-- Cancelled -->
+  <div id="vCancelled" class="card hidden center">
+    <h2 data-t="cancelledTitle"></h2>
+    <p class="sub" data-t="cancelledSub"></p>
+    <div class="actions"><button class="btn" type="button" onclick="startChange()" data-t="bookAgain"></button></div>
+  </div>
+
+  <footer>
+    GOODWAY · <a href="https://www.goodwaycorp.com" target="_blank" rel="noopener">www.goodwaycorp.com</a> · <span dir="ltr">+2 244822680</span>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   SETTINGS – paste your Google Apps Script Web App URL here
+   (it ends with /exec). Leave empty to see the demo.
+   ============================================================ */
+var API_URL = 'https://script.google.com/macros/s/AKfycbxd3LSpbUdgBiss7vGx5-7fYERj80N-Ve-1UgqVBcbt2gcpWy_XFmparbPSq67LjU1E/exec';
+
+/* Event details shown on the page */
+var EVENT = {
+  venueQuery: 'Egypt International Exhibition Center, New Cairo',
+  utcOffset: '+02:00' // Cairo time in December
+};
+
+/* ============================================================ */
+
+var T = {
+  en: {
+    eyebrow: 'VIP invitation · MACTECH Egypt 2026',
+    heroTitle: 'Meet <span>GOODWAY</span> at MACTECH Egypt 2026',
+    lblDates: 'Dates', valDates: '17 – 20 Dec 2026',
+    lblBooth: 'Booth', valBooth: '2E57 · Hall 3',
+    lblVenue: 'Venue', valVenue: 'Egypt International Exhibition Center',
+    loading: 'Loading your invitation…',
+    demo: 'Demo mode – sample data only. Bookings are not saved.',
+    hello: function (n) { return 'Welcome, <b>' + n + '</b>'; },
+    chooseTitle: 'Choose your meeting time',
+    chooseSub: function (m) { return 'Pick a day, then a time that suits you. Each meeting is ' + m + ' minutes with our team at the booth.'; },
+    full: 'Full', freeCount: function (n) { return n + ' free'; }, noneLeft: 'Fully booked',
+    noSlots: 'No times left on this day. Please choose another day.',
+    yourSlot: 'Your time',
+    continue: 'Continue',
+    detailsTitle: 'Confirm your details',
+    company: 'Company', jobTitle: 'Job title',
+    attendees: 'Number of attendees', person: 'person', persons: 'people',
+    interests: 'Products or topics you are interested in', notes: 'Notes for our team', optional: '(optional)',
+    back: 'Back', confirm: 'Confirm meeting', sending: 'Confirming…',
+    doneTitle: 'Your meeting is confirmed', doneSub: 'We look forward to welcoming you at our booth.',
+    addGoogle: 'Add to Google Calendar', addOther: 'Add to Outlook / iPhone',
+    map: 'Directions to the venue', whatsapp: 'Message us on WhatsApp',
+    changeTime: 'Change time', cancel: 'Cancel meeting',
+    haveBooking: 'You already have a meeting with us',
+    cancelConfirm: 'Are you sure you want to cancel your meeting?',
+    cancelledTitle: 'Your meeting was cancelled', cancelledSub: 'You can book a new time whenever you like.',
+    bookAgain: 'Book a new time',
+    meetingWith: 'Meeting with the GOODWAY team',
+    where: 'Booth 2E57 · Hall 3 · Egypt International Exhibition Center',
+    rep: function (n) { return 'Your contact: ' + n; },
+    errInvalidTitle: 'This link is not valid',
+    errInvalidText: 'Please open the personal link we sent you on WhatsApp, or contact us and we will gladly help.',
+    errClosedTitle: 'Online booking is closed',
+    errClosedText: 'Please contact us directly to arrange your meeting.',
+    errNetTitle: 'Connection problem',
+    errNetText: 'We could not load your invitation. Please check your internet connection and try again.',
+    retry: 'Try again',
+    errTaken: 'Sorry, this time was just booked by someone else. Please choose another time.',
+    errSlot: 'This time is no longer available. Please choose another time.',
+    errBusy: 'Many people are booking right now. Please try again in a moment.',
+    errGeneric: 'Something went wrong. Please try again.',
+    calTitle: 'GOODWAY meeting – MACTECH Egypt 2026',
+    calDesc: 'VIP meeting with the GOODWAY team at MACTECH Egypt 2026. Booth 2E57, Hall 3, Egypt International Exhibition Center.',
+    langBtn: 'العربية'
+  },
+  ar: {
+    eyebrow: 'دعوة خاصة · معرض ماك تك مصر 2026',
+    heroTitle: 'التقِ بفريق <span>جودواي</span> في معرض ماك تك مصر 2026',
+    lblDates: 'التاريخ', valDates: '17 – 20 ديسمبر 2026',
+    lblBooth: 'الجناح', valBooth: '2E57 · صالة 3',
+    lblVenue: 'المكان', valVenue: 'مركز مصر الدولي للمعارض',
+    loading: 'جارٍ تحميل دعوتكم…',
+    demo: 'وضع تجريبي – بيانات نموذجية فقط، ولا يتم حفظ الحجز.',
+    hello: function (n) { return 'أهلًا بكم، <b>' + n + '</b>'; },
+    chooseTitle: 'اختر موعد الاجتماع',
+    chooseSub: function (m) { return 'اختر اليوم ثم الوقت المناسب لكم. مدة الاجتماع ' + m + ' دقيقة مع فريقنا في الجناح.'; },
+    full: 'محجوز', freeCount: function (n) { return n + ' متاح'; }, noneLeft: 'مكتمل',
+    noSlots: 'لا توجد مواعيد متاحة في هذا اليوم، برجاء اختيار يوم آخر.',
+    yourSlot: 'موعدك',
+    continue: 'متابعة',
+    detailsTitle: 'تأكيد البيانات',
+    company: 'الشركة', jobTitle: 'المسمى الوظيفي',
+    attendees: 'عدد الحضور', person: 'شخص', persons: 'أشخاص',
+    interests: 'المنتجات أو الموضوعات التي تهمكم', notes: 'ملاحظات لفريقنا', optional: '(اختياري)',
+    back: 'رجوع', confirm: 'تأكيد الموعد', sending: 'جارٍ التأكيد…',
+    doneTitle: 'تم تأكيد موعدكم', doneSub: 'يسعدنا استقبالكم في جناحنا.',
+    addGoogle: 'إضافة إلى تقويم جوجل', addOther: 'إضافة إلى Outlook / iPhone',
+    map: 'الاتجاهات إلى المعرض', whatsapp: 'تواصل معنا عبر واتساب',
+    changeTime: 'تغيير الموعد', cancel: 'إلغاء الموعد',
+    haveBooking: 'لديكم موعد محجوز معنا بالفعل',
+    cancelConfirm: 'هل أنتم متأكدون من إلغاء الموعد؟',
+    cancelledTitle: 'تم إلغاء الموعد', cancelledSub: 'يمكنكم حجز موعد جديد في أي وقت.',
+    bookAgain: 'حجز موعد جديد',
+    meetingWith: 'اجتماع مع فريق جودواي',
+    where: 'جناح 2E57 · صالة 3 · مركز مصر الدولي للمعارض',
+    rep: function (n) { return 'مسؤول التواصل: ' + n; },
+    errInvalidTitle: 'هذا الرابط غير صالح',
+    errInvalidText: 'برجاء فتح الرابط الخاص الذي أرسلناه لكم عبر واتساب، أو تواصلوا معنا وسنسعد بمساعدتكم.',
+    errClosedTitle: 'الحجز الإلكتروني مغلق',
+    errClosedText: 'برجاء التواصل معنا مباشرة لتحديد موعدكم.',
+    errNetTitle: 'مشكلة في الاتصال',
+    errNetText: 'تعذّر تحميل الدعوة. برجاء التأكد من اتصال الإنترنت والمحاولة مرة أخرى.',
+    retry: 'إعادة المحاولة',
+    errTaken: 'عذرًا، تم حجز هذا الموعد للتو. برجاء اختيار وقت آخر.',
+    errSlot: 'هذا الموعد لم يعد متاحًا. برجاء اختيار وقت آخر.',
+    errBusy: 'يوجد ضغط حجز حاليًا، برجاء المحاولة بعد لحظات.',
+    errGeneric: 'حدث خطأ ما، برجاء المحاولة مرة أخرى.',
+    calTitle: 'اجتماع جودواي – معرض ماك تك مصر 2026',
+    calDesc: 'اجتماع خاص مع فريق جودواي في معرض ماك تك مصر 2026. جناح 2E57، صالة 3، مركز مصر الدولي للمعارض.',
+    langBtn: 'English'
+  }
+};
+var DAYS = { en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], ar: ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'] };
+var DAYS_LONG = { en: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], ar: DAYS.ar };
+var MONTHS = { en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], ar: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] };
+
+var params = new URLSearchParams(location.search);
+var TOKEN = (params.get('v') || '').trim();
+var DEMO = !API_URL || params.get('demo') === '1';
+var lang = (params.get('lang') === 'ar' || params.get('lang') === 'en') ? params.get('lang') : null;
+var state = { data: null, day: null, time: null, booking: null };
+
+function t(k) { var v = T[lang][k]; return v === undefined ? (T.en[k] || k) : v; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(function (el) {
+    var v = t(el.getAttribute('data-t'));
+    if (typeof v === 'string') el.innerHTML = v;
+  });
+  $('langBtn').textContent = t('langBtn');
+  if (state.data) renderAll();
+}
+function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); }
+
+var VIEWS = ['vLoading','vError','vManage','vChoose','vDetails','vDone','vCancelled'];
+function show(id) {
+  VIEWS.forEach(function (v) { $(v).classList.toggle('hidden', v !== id); });
+  if (id !== 'vLoading') window.scrollTo({ top: $(id).offsetTop - 12, behavior: 'smooth' });
+}
+
+/* ---------- formatting ---------- */
+function parts(d) { var p = d.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2], wd: new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay() }; }
+function fmtTime(hhmm) {
+  var a = hhmm.split(':'), h = +a[0], m = a[1];
+  var h12 = ((h + 11) % 12) + 1;
+  return lang === 'ar' ? h12 + ':' + m + (h < 12 ? ' ص' : ' م') : h12 + ':' + m + (h < 12 ? ' AM' : ' PM');
+}
+function fmtDateLong(d) {
+  var p = parts(d);
+  return lang === 'ar' ? DAYS_LONG.ar[p.wd] + ' ' + p.d + ' ' + MONTHS.ar[p.m] + ' ' + p.y
+                       : DAYS_LONG.en[p.wd] + ', ' + p.d + ' ' + MONTHS.en[p.m] + ' ' + p.y;
+}
+function endTime(hhmm, mins) {
+  var a = hhmm.split(':'); var tot = (+a[0]) * 60 + (+a[1]) + mins;
+  return String(Math.floor(tot / 60)).padStart(2, '0') + ':' + String(tot % 60).padStart(2, '0');
+}
+function vipName() {
+  var v = state.data.vip; return esc([v.title, v.name].filter(Boolean).join(' '));
+}
+function summaryHtml(date, time) {
+  var mins = state.data.slotMinutes;
+  var rep = state.data.vip.salesRep;
+  return '<div class="big">' + esc(fmtDateLong(date)) + '</div>' +
+    '<div><b><bdi>' + esc(fmtTime(time)) + '</bdi> – <bdi>' + esc(fmtTime(endTime(time, mins))) + '</bdi></b></div>' +
+    '<div>' + esc(t('where')) + '</div>' +
+    (rep ? '<div>' + esc(t('rep')(rep)) + '</div>' : '');
+}
+
+/* ---------- API ---------- */
+function apiGet(v) {
+  if (DEMO) return demoInit();
+  return fetch(API_URL + '?action=init&v=' + encodeURIComponent(v), { method: 'GET', redirect: 'follow' })
+    .then(function (r) { return r.json(); });
+}
+function apiPost(body) {
+  if (DEMO) return demoPost(body);
+  return fetch(API_URL, {
+    method: 'POST', redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids CORS pre-flight
+    body: JSON.stringify(body)
+  }).then(function (r) { return r.json(); });
+}
+
+/* ---------- load ---------- */
+function load() {
+  show('vLoading');
+  apiGet(TOKEN).then(function (res) {
+    if (!res.ok) {
+      if (!lang) lang = (navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en';
+      applyLang();
+      return showError(res.error === 'INVALID_LINK' ? 'invalid' : 'generic', res.contact);
+    }
+    state.data = res;
+    state.booking = res.booking;
+    if (!lang) {
+      var L = (res.vip.language || 'BOTH').toUpperCase();
+      lang = L === 'AR' ? 'ar' : L === 'EN' ? 'en' : ((navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en');
+    }
+    applyLang();
+    if (!res.bookingOpen && !res.booking) return showError('closed', res.contact);
+    if (res.booking) { renderManage(); show('vManage'); }
+    else { prepareChoose(); show('vChoose'); }
+  }).catch(function () {
+    if (!lang) lang = (navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en';
+    applyLang();
+    showError('network');
+  });
+}
+
+function showError(kind, contact) {
+  var title = kind === 'invalid' ? 'errInvalidTitle' : kind === 'closed' ? 'errClosedTitle' : 'errNetTitle';
+  var text = kind === 'invalid' ? 'errInvalidText' : kind === 'closed' ? 'errClosedText' : 'errNetText';
+  $('errTitle').textContent = t(title);
+  $('errText').textContent = t(text);
+  var a = $('errActions'); a.innerHTML = '';
+  if (kind === 'network' || kind === 'generic') {
+    var b = document.createElement('button'); b.className = 'btn'; b.textContent = t('retry'); b.onclick = load; a.appendChild(b);
+  }
+  addContactButtons(a, contact);
+  show('vError');
+}
+
+function addContactButtons(container, contact) {
+  contact = contact || (state.data && state.data.contact) || {};
+  if (contact.whatsapp) {
+    var w = document.createElement('a'); w.className = 'btn ghost'; w.target = '_blank'; w.rel = 'noopener';
+    w.href = 'https://wa.me/' + encodeURIComponent(contact.whatsapp);
+    w.textContent = t('whatsapp'); container.appendChild(w);
+  }
+  if (contact.persons) {
+    var p = document.createElement('p'); p.className = 'note center'; p.textContent = contact.persons; container.appendChild(p);
+  }
+}
+
+/* ---------- render ---------- */
+function renderAll() {
+  if (!state.data) return;
+  $('hello').innerHTML = t('hello')(vipName());
+  $('manageHello').innerHTML = t('hello')(vipName());
+  $('chooseSub').textContent = t('chooseSub')(state.data.slotMinutes);
+  renderDays(); renderSlots();
+  if (state.booking) {
+    $('manageSummary').innerHTML = summaryHtml(state.booking.date, state.booking.time);
+    $('doneSummary').innerHTML = summaryHtml(state.booking.date, state.booking.time);
+    $('doneTitle').textContent = t('doneTitle');
+    $('gcal').href = googleCalUrl(state.booking.date, state.booking.time);
+    renderExtras();
+  }
+  if (state.day && state.time) $('pickSummary').innerHTML = summaryHtml(state.day, state.time);
+  fillAttendees();
+}
+
+function renderExtras() {
+  ['manageExtra', 'doneExtra'].forEach(function (id) {
+    var c = $(id); c.innerHTML = '';
+    var m = document.createElement('a'); m.className = 'btn ghost'; m.target = '_blank'; m.rel = 'noopener';
+    m.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(EVENT.venueQuery);
+    m.textContent = t('map'); c.appendChild(m);
+    addContactButtons(c);
+  });
+}
+
+function prepareChoose() {
+  var days = state.data.days || [];
+  var firstFree = days.filter(function (d) { return d.slots.some(function (s) { return s.state === 'free'; }); })[0];
+  if (!state.day || !days.some(function (d) { return d.date === state.day; })) state.day = firstFree ? firstFree.date : (days[0] && days[0].date);
+  state.time = null;
+  $('toDetails').disabled = true;
+  renderAll();
+}
+
+function renderDays() {
+  var box = $('days'); box.innerHTML = '';
+  (state.data.days || []).forEach(function (d) {
+    var p = parts(d.date);
+    var free = d.slots.filter(function (s) { return s.state === 'free'; }).length;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'day';
+    b.setAttribute('aria-pressed', d.date === state.day ? 'true' : 'false');
+    b.innerHTML = '<span class="dn">' + DAYS[lang][p.wd] + '</span><span class="dd">' + p.d + '</span><span class="dm">' + MONTHS[lang][p.m] + '</span>' +
+      '<span class="df">' + (free ? esc(t('freeCount')(free)) : esc(t('noneLeft'))) + '</span>';
+    b.disabled = !free;
+    b.onclick = function () { state.day = d.date; state.time = null; $('toDetails').disabled = true; renderDays(); renderSlots(); };
+    box.appendChild(b);
+  });
+}
+
+function renderSlots() {
+  var box = $('slots'); box.innerHTML = '';
+  var day = (state.data.days || []).filter(function (d) { return d.date === state.day; })[0];
+  var visible = day ? day.slots.filter(function (s) { return s.state !== 'past'; }) : [];
+  $('slotNote').textContent = visible.some(function (s) { return s.state === 'free'; }) ? '' : t('noSlots');
+  visible.forEach(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'slot';
+    var mine = state.booking && state.booking.date === state.day && state.booking.time === s.time;
+    b.innerHTML = esc(fmtTime(s.time)) + (s.state === 'full' ? '<small>' + esc(t('full')) + '</small>' : mine ? '<small>' + esc(t('yourSlot')) + '</small>' : '');
+    b.disabled = s.state !== 'free';
+    b.setAttribute('aria-pressed', s.time === state.time ? 'true' : 'false');
+    b.onclick = function () {
+      state.time = s.time;
+      $('toDetails').disabled = false;
+      renderSlots();
+    };
+    box.appendChild(b);
+  });
+}
+
+function fillAttendees() {
+  var sel = $('attendees'); var cur = sel.value || '1'; sel.innerHTML = '';
+  for (var i = 1; i <= 10; i++) {
+    var o = document.createElement('option'); o.value = i; o.textContent = i + ' ' + (i === 1 ? t('person') : t('persons'));
+    if (String(i) === cur) o.selected = true; sel.appendChild(o);
+  }
+}
+
+function renderManage() { renderAll(); }
+
+/* ---------- actions ---------- */
+function showDetails() {
+  if (!state.day || !state.time) return;
+  $('pickSummary').innerHTML = summaryHtml(state.day, state.time);
+  if (!$('company').value) $('company').value = state.data.vip.company || '';
+  if (!$('jobTitle').value) $('jobTitle').value = state.data.vip.jobTitle || '';
+  $('formErr').classList.add('hidden');
+  show('vDetails');
+}
+
+function startChange() { prepareChoose(); show('vChoose'); }
+
+function submitBooking(ev) {
+  ev.preventDefault();
+  var btn = $('confirmBtn');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = t('sending');
+  $('formErr').classList.add('hidden');
+  apiPost({
+    action: 'book', v: TOKEN, date: state.day, time: state.time,
+    company: $('company').value.trim(), jobTitle: $('jobTitle').value.trim(),
+    attendees: $('attendees').value, interests: $('interests').value.trim(), notes: $('notes').value.trim()
+  }).then(function (res) {
+    btn.disabled = false; btn.textContent = t('confirm');
+    if (res.ok) {
+      state.booking = res.booking;
+      // mark the slot locally so "change time" shows fresh data
+      renderAll();
+      show('vDone');
+      return;
+    }
+    if (res.days) { state.data.days = res.days; }
+    var msg = res.error === 'SLOT_TAKEN' ? t('errTaken') : res.error === 'INVALID_SLOT' ? t('errSlot') : res.error === 'BUSY' ? t('errBusy') : t('errGeneric');
+    if (res.error === 'SLOT_TAKEN' || res.error === 'INVALID_SLOT') {
+      state.time = null; $('toDetails').disabled = true; renderAll(); show('vChoose');
+      $('slotNote').textContent = msg;
+    } else {
+      $('formErr').textContent = msg; $('formErr').classList.remove('hidden');
+    }
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = t('confirm');
+    $('formErr').textContent = t('errGeneric'); $('formErr').classList.remove('hidden');
+  });
+}
+
+function cancelBooking() {
+  if (!confirm(t('cancelConfirm'))) return;
+  apiPost({ action: 'cancel', v: TOKEN }).then(function (res) {
+    if (res.ok) {
+      state.booking = null;
+      // reload availability so the freed time shows again
+      apiGet(TOKEN).then(function (r) { if (r.ok) { state.data = r; } show('vCancelled'); }).catch(function () { show('vCancelled'); });
+    } else {
+      $('manageErr').textContent = t('errGeneric'); $('manageErr').classList.remove('hidden');
+    }
+  }).catch(function () { $('manageErr').textContent = t('errGeneric'); $('manageErr').classList.remove('hidden'); });
+}
+
+/* ---------- calendar ---------- */
+function toUtcStamp(date, time) {
+  var d = new Date(date + 'T' + time + ':00' + EVENT.utcOffset);
+  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+function googleCalUrl(date, time) {
+  var end = endTime(time, state.data.slotMinutes);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(t('calTitle')) +
+    '&dates=' + toUtcStamp(date, time) + '/' + toUtcStamp(date, end) +
+    '&details=' + encodeURIComponent(t('calDesc')) +
+    '&location=' + encodeURIComponent('GOODWAY Booth 2E57, Hall 3, ' + EVENT.venueQuery);
+}
+function downloadIcs() {
+  if (!state.booking) return;
+  var b = state.booking, end = endTime(b.time, state.data.slotMinutes);
+  var ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GOODWAY//MACTECH 2026//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:' + (b.id || Date.now()) + '@goodwaycorp.com',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
+    'DTSTART:' + toUtcStamp(b.date, b.time),
+    'DTEND:' + toUtcStamp(b.date, end),
+    'SUMMARY:' + t('calTitle'),
+    'DESCRIPTION:' + t('calDesc'),
+    'LOCATION:GOODWAY Booth 2E57\\, Hall 3\\, Egypt International Exhibition Center',
+    'BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t('calTitle'), 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'GOODWAY-MACTECH-meeting.ics';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ---------- demo mode (no API URL yet) ---------- */
+var demoBooking = null;
+function demoDays() {
+  var dates = ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'];
+  var out = [];
+  dates.forEach(function (d) {
+    var slots = [];
+    for (var m = 600; m + 30 <= 1080; m += 30) {
+      var tm = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      if (d === '2026-12-18' && m >= 690 && m < 750) continue; // Friday prayer
+      var full = (d === '2026-12-17' && (tm === '11:00' || tm === '13:30')) || (d === '2026-12-19' && tm === '12:00');
+      slots.push({ time: tm, state: full ? 'full' : 'free' });
+    }
+    out.push({ date: d, slots: slots });
+  });
+  return out;
+}
+function demoInit() {
+  return new Promise(function (res) {
+    setTimeout(function () {
+      res({ ok: true, bookingOpen: true,
+        vip: { title: lang === 'ar' ? 'م.' : 'Eng.', name: lang === 'ar' ? 'أحمد علي' : 'Ahmed Ali', company: 'Al-Nour Industries', jobTitle: 'Production Manager', language: 'BOTH', salesRep: 'Eng. Mohamed Hassan' },
+        booking: demoBooking, slotMinutes: 30, days: demoDays(),
+        contact: { whatsapp: '', persons: 'GOODWAY Team: +2 244822680' } });
+    }, 500);
+  });
+}
+function demoPost(body) {
+  return new Promise(function (res) {
+    setTimeout(function () {
+      if (body.action === 'book') { demoBooking = { id: 'BK-DEMO01', date: body.date, time: body.time }; res({ ok: true, booking: demoBooking }); }
+      else if (body.action === 'cancel') { demoBooking = null; res({ ok: true, cancelled: true }); }
+      else res({ ok: false, error: 'BAD_REQUEST' });
+    }, 600);
+  });
+}
+
+if (DEMO) { $('demoBanner').classList.remove('hidden'); }
+lang = lang || null;
+if (lang) applyLang(); else { lang = 'en'; applyLang(); lang = (params.get('lang') || null); }
+load();
+</script>
+</body>
+</html>
