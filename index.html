@@ -67,7 +67,7 @@
   .slot small { display: block; font-weight: 400; font-size: 11px; }
   .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
   label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
-  label.f span { color: var(--muted); font-weight: 400; font-size: 13px; }
+  label.f span[data-t=optional] { color: var(--muted); font-weight: 400; font-size: 13px; }
   input, select, textarea { width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; }
   input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
   textarea { min-height: 80px; resize: vertical; }
@@ -162,8 +162,18 @@
     <h2 data-t="detailsTitle"></h2>
     <div class="summary" id="pickSummary"></div>
     <form id="form" onsubmit="submitBooking(event)" novalidate>
+      <div id="regFields" class="hidden">
+        <div class="row2">
+          <div><label class="f" for="rTitle"><span data-t="titleLbl"></span> <span data-t="optional"></span></label><input id="rTitle" maxlength="30" data-ph="titlePh"></div>
+          <div><label class="f" for="rName"><span data-t="nameLbl"></span> *</label><input id="rName" maxlength="120" autocomplete="name"></div>
+        </div>
+        <div class="row2">
+          <div><label class="f" for="rPhone"><span data-t="phoneLbl"></span> *</label><input id="rPhone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" data-ph="phonePh"></div>
+          <div><label class="f" for="rEmail"><span data-t="emailLbl"></span> <span data-t="optional"></span></label><input id="rEmail" type="email" maxlength="150" autocomplete="email" dir="ltr"></div>
+        </div>
+      </div>
       <div class="row2">
-        <div><label class="f" for="company" data-t="company"></label><input id="company" maxlength="150" autocomplete="organization"></div>
+        <div><label class="f" for="company"><span data-t="company"></span><span class="reqMark hidden"> *</span></label><input id="company" maxlength="150" autocomplete="organization"></div>
         <div><label class="f" for="jobTitle" data-t="jobTitle"></label><input id="jobTitle" maxlength="150" autocomplete="organization-title"></div>
       </div>
       <label class="f" for="attendees" data-t="attendees"></label>
@@ -186,6 +196,7 @@
     <h2 class="center" id="doneTitle"></h2>
     <p class="sub center" data-t="doneSub"></p>
     <div class="summary" id="doneSummary"></div>
+    <p class="note center hidden" id="saveNote" data-t="saveNote"></p>
     <div class="actions two">
       <a class="btn" id="gcal" target="_blank" rel="noopener" data-t="addGoogle"></a>
       <button class="btn ghost" type="button" onclick="downloadIcs()" data-t="addOther"></button>
@@ -269,6 +280,12 @@ var T = {
     errGeneric: 'Something went wrong. Please try again.',
     calTitle: 'GOODWAY meeting – MACTECH Egypt 2026',
     calDesc: 'VIP meeting with the GOODWAY team at MACTECH Egypt 2026. Booth 2E57, Hall 3, Egypt International Exhibition Center.',
+    helloOpen: 'Welcome to <b>GOODWAY</b>',
+    titleLbl: 'Title', titlePh: 'Eng., Dr., Mr., Ms.', nameLbl: 'Full name', phoneLbl: 'WhatsApp number', phonePh: '01xxxxxxxxx', emailLbl: 'Email',
+    saveNote: 'Tip: keep this page (bookmark it or save the link). You can open it again to change or cancel your meeting.',
+    errRequired: 'Please fill in your name, company and WhatsApp number.',
+    errPhone: 'Please check your WhatsApp number, e.g. 01001234567 or +20 100 123 4567.',
+    bookGeneral: 'Book a meeting',
     langBtn: 'العربية'
   },
   ar: {
@@ -315,6 +332,12 @@ var T = {
     errGeneric: 'حدث خطأ ما، برجاء المحاولة مرة أخرى.',
     calTitle: 'اجتماع جودواي – معرض ماك تك مصر 2026',
     calDesc: 'اجتماع خاص مع فريق جودواي في معرض ماك تك مصر 2026. جناح 2E57، صالة 3، مركز مصر الدولي للمعارض.',
+    helloOpen: 'أهلًا بكم في <b>جودواي</b>',
+    titleLbl: 'اللقب', titlePh: 'م. ، د. ، أ.', nameLbl: 'الاسم بالكامل', phoneLbl: 'رقم الواتساب', phonePh: '01xxxxxxxxx', emailLbl: 'البريد الإلكتروني',
+    saveNote: 'نصيحة: احتفظوا بهذه الصفحة (أضيفوها للمفضلة أو احفظوا الرابط) لتغيير الموعد أو إلغائه لاحقًا.',
+    errRequired: 'برجاء إدخال الاسم والشركة ورقم الواتساب.',
+    errPhone: 'برجاء التأكد من رقم الواتساب، مثال: 01001234567',
+    bookGeneral: 'حجز موعد',
     langBtn: 'English'
   }
 };
@@ -324,7 +347,7 @@ var MONTHS = { en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct',
 
 var params = new URLSearchParams(location.search);
 var TOKEN = (params.get('v') || '').trim();
-var DEMO = !API_URL || params.get('demo') === '1';
+var DEMO = !API_URL || params.get('demo') === '1' || params.get('demo') === 'open';
 var lang = (params.get('lang') === 'ar' || params.get('lang') === 'en') ? params.get('lang') : null;
 var state = { data: null, day: null, time: null, booking: null };
 
@@ -339,6 +362,7 @@ function applyLang() {
     var v = t(el.getAttribute('data-t'));
     if (typeof v === 'string') el.innerHTML = v;
   });
+  document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-ph')); });
   $('langBtn').textContent = t('langBtn');
   if (state.data) renderAll();
 }
@@ -366,12 +390,13 @@ function endTime(hhmm, mins) {
   var a = hhmm.split(':'); var tot = (+a[0]) * 60 + (+a[1]) + mins;
   return String(Math.floor(tot / 60)).padStart(2, '0') + ':' + String(tot % 60).padStart(2, '0');
 }
+function isOpen() { return !!(state.data && state.data.mode === 'open' && !TOKEN); }
 function vipName() {
-  var v = state.data.vip; return esc([v.title, v.name].filter(Boolean).join(' '));
+  var v = state.data && state.data.vip; if (!v) return ''; return esc([v.title, v.name].filter(Boolean).join(' '));
 }
 function summaryHtml(date, time) {
   var mins = state.data.slotMinutes;
-  var rep = state.data.vip.salesRep;
+  var rep = state.data.vip && state.data.vip.salesRep;
   return '<div class="big">' + esc(fmtDateLong(date)) + '</div>' +
     '<div><b><bdi>' + esc(fmtTime(time)) + '</bdi> – <bdi>' + esc(fmtTime(endTime(time, mins))) + '</bdi></b></div>' +
     '<div>' + esc(t('where')) + '</div>' +
@@ -400,12 +425,12 @@ function load() {
     if (!res.ok) {
       if (!lang) lang = (navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en';
       applyLang();
-      return showError(res.error === 'INVALID_LINK' ? 'invalid' : 'generic', res.contact);
+      return showError(res.error === 'INVALID_LINK' ? 'invalid' : 'generic', res.contact, res.generalAllowed);
     }
     state.data = res;
     state.booking = res.booking;
     if (!lang) {
-      var L = (res.vip.language || 'BOTH').toUpperCase();
+      var L = ((res.vip && res.vip.language) || 'BOTH').toUpperCase();
       lang = L === 'AR' ? 'ar' : L === 'EN' ? 'en' : ((navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en');
     }
     applyLang();
@@ -419,7 +444,7 @@ function load() {
   });
 }
 
-function showError(kind, contact) {
+function showError(kind, contact, generalAllowed) {
   var title = kind === 'invalid' ? 'errInvalidTitle' : kind === 'closed' ? 'errClosedTitle' : 'errNetTitle';
   var text = kind === 'invalid' ? 'errInvalidText' : kind === 'closed' ? 'errClosedText' : 'errNetText';
   $('errTitle').textContent = t(title);
@@ -427,6 +452,9 @@ function showError(kind, contact) {
   var a = $('errActions'); a.innerHTML = '';
   if (kind === 'network' || kind === 'generic') {
     var b = document.createElement('button'); b.className = 'btn'; b.textContent = t('retry'); b.onclick = load; a.appendChild(b);
+  }
+  if (kind === 'invalid' && generalAllowed) {
+    var g = document.createElement('a'); g.className = 'btn'; g.href = location.pathname; g.textContent = t('bookGeneral'); a.appendChild(g);
   }
   addContactButtons(a, contact);
   show('vError');
@@ -447,7 +475,7 @@ function addContactButtons(container, contact) {
 /* ---------- render ---------- */
 function renderAll() {
   if (!state.data) return;
-  $('hello').innerHTML = t('hello')(vipName());
+  $('hello').innerHTML = isOpen() ? t('helloOpen') : t('hello')(vipName());
   $('manageHello').innerHTML = t('hello')(vipName());
   $('chooseSub').textContent = t('chooseSub')(state.data.slotMinutes);
   renderDays(); renderSlots();
@@ -532,8 +560,12 @@ function renderManage() { renderAll(); }
 function showDetails() {
   if (!state.day || !state.time) return;
   $('pickSummary').innerHTML = summaryHtml(state.day, state.time);
-  if (!$('company').value) $('company').value = state.data.vip.company || '';
-  if (!$('jobTitle').value) $('jobTitle').value = state.data.vip.jobTitle || '';
+  $('regFields').classList.toggle('hidden', !isOpen());
+  document.querySelectorAll('.reqMark').forEach(function (el) { el.classList.toggle('hidden', !isOpen()); });
+  if (state.data.vip) {
+    if (!$('company').value) $('company').value = state.data.vip.company || '';
+    if (!$('jobTitle').value) $('jobTitle').value = state.data.vip.jobTitle || '';
+  }
   $('formErr').classList.add('hidden');
   show('vDetails');
 }
@@ -544,23 +576,46 @@ function submitBooking(ev) {
   ev.preventDefault();
   var btn = $('confirmBtn');
   if (btn.disabled) return;
+  var open = isOpen();
+  if (open) {
+    var digits = $('rPhone').value.replace(/\D/g, '');
+    if (!$('rName').value.trim() || !$('company').value.trim() || !digits) {
+      $('formErr').textContent = t('errRequired'); $('formErr').classList.remove('hidden'); return;
+    }
+    if (digits.length < 10 || digits.length > 15) {
+      $('formErr').textContent = t('errPhone'); $('formErr').classList.remove('hidden'); return;
+    }
+  }
   btn.disabled = true; btn.textContent = t('sending');
   $('formErr').classList.add('hidden');
   apiPost({
     action: 'book', v: TOKEN, date: state.day, time: state.time,
     company: $('company').value.trim(), jobTitle: $('jobTitle').value.trim(),
-    attendees: $('attendees').value, interests: $('interests').value.trim(), notes: $('notes').value.trim()
+    attendees: $('attendees').value, interests: $('interests').value.trim(), notes: $('notes').value.trim(),
+    title: open ? $('rTitle').value.trim() : undefined, name: open ? $('rName').value.trim() : undefined,
+    phone: open ? $('rPhone').value.trim() : undefined, email: open ? $('rEmail').value.trim() : undefined, lang: lang
   }).then(function (res) {
     btn.disabled = false; btn.textContent = t('confirm');
     if (res.ok) {
       state.booking = res.booking;
-      // mark the slot locally so "change time" shows fresh data
+      if (!TOKEN && res.v) {
+        // registered through the general link: switch to their personal link
+        TOKEN = res.v;
+        try { history.replaceState(null, '', location.pathname + '?v=' + encodeURIComponent(TOKEN)); } catch (e) {}
+        $('saveNote').classList.remove('hidden');
+        apiGet(TOKEN).then(function (r) {
+          if (r.ok) { state.data = r; state.booking = r.booking || res.booking; }
+          renderAll(); show('vDone');
+        }).catch(function () { renderAll(); show('vDone'); });
+        return;
+      }
       renderAll();
       show('vDone');
       return;
     }
     if (res.days) { state.data.days = res.days; }
-    var msg = res.error === 'SLOT_TAKEN' ? t('errTaken') : res.error === 'INVALID_SLOT' ? t('errSlot') : res.error === 'BUSY' ? t('errBusy') : t('errGeneric');
+    var msg = res.error === 'SLOT_TAKEN' ? t('errTaken') : res.error === 'INVALID_SLOT' ? t('errSlot') : res.error === 'BUSY' ? t('errBusy')
+      : res.error === 'BAD_PHONE' ? t('errPhone') : res.error === 'MISSING_FIELDS' ? t('errRequired') : t('errGeneric');
     if (res.error === 'SLOT_TAKEN' || res.error === 'INVALID_SLOT') {
       state.time = null; $('toDetails').disabled = true; renderAll(); show('vChoose');
       $('slotNote').textContent = msg;
@@ -641,7 +696,11 @@ function demoDays() {
 function demoInit() {
   return new Promise(function (res) {
     setTimeout(function () {
-      res({ ok: true, bookingOpen: true,
+      if (params.get('demo') === 'open' && !TOKEN) {
+        return res({ ok: true, mode: 'open', bookingOpen: true, vip: null, booking: null, slotMinutes: 30, days: demoDays(),
+          contact: { whatsapp: '', persons: 'GOODWAY Team: +2 244822680' } });
+      }
+      res({ ok: true, mode: 'personal', bookingOpen: true,
         vip: { title: lang === 'ar' ? 'م.' : 'Eng.', name: lang === 'ar' ? 'أحمد علي' : 'Ahmed Ali', company: 'Al-Nour Industries', jobTitle: 'Production Manager', language: 'BOTH', salesRep: 'Eng. Mohamed Hassan' },
         booking: demoBooking, slotMinutes: 30, days: demoDays(),
         contact: { whatsapp: '', persons: 'GOODWAY Team: +2 244822680' } });
@@ -651,7 +710,11 @@ function demoInit() {
 function demoPost(body) {
   return new Promise(function (res) {
     setTimeout(function () {
-      if (body.action === 'book') { demoBooking = { id: 'BK-DEMO01', date: body.date, time: body.time }; res({ ok: true, booking: demoBooking }); }
+      if (body.action === 'book') {
+        if (!body.v && !String(body.phone || '').replace(/\D/g, '')) return res({ ok: false, error: 'BAD_PHONE' });
+        demoBooking = { id: 'BK-DEMO01', date: body.date, time: body.time };
+        res({ ok: true, booking: demoBooking, v: body.v || 'DEMO1234' });
+      }
       else if (body.action === 'cancel') { demoBooking = null; res({ ok: true, cancelled: true }); }
       else res({ ok: false, error: 'BAD_REQUEST' });
     }, 600);
@@ -659,6 +722,7 @@ function demoPost(body) {
 }
 
 if (DEMO) { $('demoBanner').classList.remove('hidden'); }
+$('form').addEventListener('input', function () { $('formErr').classList.add('hidden'); });
 lang = lang || null;
 if (lang) applyLang(); else { lang = 'en'; applyLang(); lang = (params.get('lang') || null); }
 load();
