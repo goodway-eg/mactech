@@ -149,6 +149,11 @@
     <p class="welcome" id="hello"></p>
     <h2 data-t="chooseTitle"></h2>
     <p class="sub" id="chooseSub"></p>
+    <div id="mgrBox" class="hidden" style="margin-bottom:16px">
+      <label class="f" for="manager" data-t="whoMeet" style="margin-top:0"></label>
+      <select id="manager" onchange="pickManager(this.value)"></select>
+      <p class="note" id="mgrHint"></p>
+    </div>
     <div class="days" id="days"></div>
     <div class="slots" id="slots"></div>
     <p class="note" id="slotNote"></p>
@@ -281,6 +286,10 @@ var T = {
     calTitle: 'GOODWAY meeting – MACTECH Egypt 2026',
     calDesc: 'VIP meeting with the GOODWAY team at MACTECH Egypt 2026. Booth 2E57, Hall 3, Egypt International Exhibition Center.',
     helloOpen: 'Welcome to <b>GOODWAY</b>',
+    whoMeet: 'Who do you want to meet with?', chooseMgr: '— Choose a name —',
+    pickMgrFirst: 'Please choose who you would like to meet. Their free times will then appear.',
+    meetWith: function (n) { return 'Meeting with: ' + n; },
+    errNoManager: 'Please choose who you want to meet with.',
     titleLbl: 'Title', titlePh: 'Eng., Dr., Mr., Ms.', nameLbl: 'Full name', phoneLbl: 'WhatsApp number', phonePh: '01xxxxxxxxx', emailLbl: 'Email',
     saveNote: 'Tip: keep this page (bookmark it or save the link). You can open it again to change or cancel your meeting.',
     errRequired: 'Please fill in your name, company and WhatsApp number.',
@@ -333,6 +342,10 @@ var T = {
     calTitle: 'اجتماع جودواي – معرض ماك تك مصر 2026',
     calDesc: 'اجتماع خاص مع فريق جودواي في معرض ماك تك مصر 2026. جناح 2E57، صالة 3، مركز مصر الدولي للمعارض.',
     helloOpen: 'أهلًا بكم في <b>جودواي</b>',
+    whoMeet: 'مع من تودون الاجتماع؟', chooseMgr: '— اختر الاسم —',
+    pickMgrFirst: 'برجاء اختيار الشخص الذي تودون مقابلته، وستظهر المواعيد المتاحة له.',
+    meetWith: function (n) { return 'الاجتماع مع: ' + n; },
+    errNoManager: 'برجاء اختيار الشخص الذي تودون مقابلته.',
     titleLbl: 'اللقب', titlePh: 'م. ، د. ، أ.', nameLbl: 'الاسم بالكامل', phoneLbl: 'رقم الواتساب', phonePh: '01xxxxxxxxx', emailLbl: 'البريد الإلكتروني',
     saveNote: 'نصيحة: احتفظوا بهذه الصفحة (أضيفوها للمفضلة أو احفظوا الرابط) لتغيير الموعد أو إلغائه لاحقًا.',
     errRequired: 'برجاء إدخال الاسم والشركة ورقم الواتساب.',
@@ -349,7 +362,13 @@ var params = new URLSearchParams(location.search);
 var TOKEN = (params.get('v') || '').trim();
 var DEMO = !API_URL || params.get('demo') === '1' || params.get('demo') === 'open';
 var lang = (params.get('lang') === 'ar' || params.get('lang') === 'en') ? params.get('lang') : null;
-var state = { data: null, day: null, time: null, booking: null };
+var state = { data: null, day: null, time: null, booking: null, manager: '' };
+function hasMgrs() { return !!(state.data && state.data.managers && state.data.managers.length); }
+function slotFree(s) {
+  if (s.state === 'past' || s.state === 'blocked') return false;
+  if (hasMgrs()) return !!state.manager && (s.busy || []).indexOf(state.manager) < 0;
+  return s.state === 'free';
+}
 
 function t(k) { var v = T[lang][k]; return v === undefined ? (T.en[k] || k) : v; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -394,13 +413,13 @@ function isOpen() { return !!(state.data && state.data.mode === 'open' && !TOKEN
 function vipName() {
   var v = state.data && state.data.vip; if (!v) return ''; return esc([v.title, v.name].filter(Boolean).join(' '));
 }
-function summaryHtml(date, time) {
+function summaryHtml(date, time, manager) {
   var mins = state.data.slotMinutes;
   var rep = state.data.vip && state.data.vip.salesRep;
   return '<div class="big">' + esc(fmtDateLong(date)) + '</div>' +
     '<div><b><bdi>' + esc(fmtTime(time)) + '</bdi> – <bdi>' + esc(fmtTime(endTime(time, mins))) + '</bdi></b></div>' +
     '<div>' + esc(t('where')) + '</div>' +
-    (rep ? '<div>' + esc(t('rep')(rep)) + '</div>' : '');
+    (manager ? '<div><b>' + esc(t('meetWith')(manager)) + '</b></div>' : rep ? '<div>' + esc(t('rep')(rep)) + '</div>' : '');
 }
 
 /* ---------- API ---------- */
@@ -478,15 +497,15 @@ function renderAll() {
   $('hello').innerHTML = isOpen() ? t('helloOpen') : t('hello')(vipName());
   $('manageHello').innerHTML = t('hello')(vipName());
   $('chooseSub').textContent = t('chooseSub')(state.data.slotMinutes);
-  renderDays(); renderSlots();
+  renderManagers(); renderDays(); renderSlots();
   if (state.booking) {
-    $('manageSummary').innerHTML = summaryHtml(state.booking.date, state.booking.time);
-    $('doneSummary').innerHTML = summaryHtml(state.booking.date, state.booking.time);
+    $('manageSummary').innerHTML = summaryHtml(state.booking.date, state.booking.time, state.booking.manager);
+    $('doneSummary').innerHTML = summaryHtml(state.booking.date, state.booking.time, state.booking.manager);
     $('doneTitle').textContent = t('doneTitle');
     $('gcal').href = googleCalUrl(state.booking.date, state.booking.time);
     renderExtras();
   }
-  if (state.day && state.time) $('pickSummary').innerHTML = summaryHtml(state.day, state.time);
+  if (state.day && state.time) $('pickSummary').innerHTML = summaryHtml(state.day, state.time, state.manager);
   fillAttendees();
 }
 
@@ -500,10 +519,42 @@ function renderExtras() {
   });
 }
 
+function renderManagers() {
+  var box = $('mgrBox');
+  box.classList.toggle('hidden', !hasMgrs());
+  if (!hasMgrs()) return;
+  var sel = $('manager'); sel.innerHTML = '';
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = t('chooseMgr'); sel.appendChild(o0);
+  state.data.managers.forEach(function (m) {
+    var o = document.createElement('option'); o.value = m; o.textContent = m;
+    if (m === state.manager) o.selected = true; sel.appendChild(o);
+  });
+  if (!state.manager) o0.selected = true;
+  $('mgrHint').textContent = state.manager ? '' : t('pickMgrFirst');
+  $('days').classList.toggle('hidden', !state.manager);
+  $('slots').classList.toggle('hidden', !state.manager);
+}
+
+function pickManager(m) {
+  state.manager = m; state.time = null; $('toDetails').disabled = true;
+  pickFirstDay(true);
+  renderAll();
+}
+
+function pickFirstDay(force) {
+  var days = state.data.days || [];
+  var currentOk = state.day && days.some(function (d) { return d.date === state.day && d.slots.some(slotFree); });
+  if (!force && state.day && days.some(function (d) { return d.date === state.day; })) return;
+  if (currentOk) return;
+  var firstFree = days.filter(function (d) { return d.slots.some(slotFree); })[0];
+  state.day = firstFree ? firstFree.date : (days[0] && days[0].date);
+}
+
 function prepareChoose() {
   var days = state.data.days || [];
-  var firstFree = days.filter(function (d) { return d.slots.some(function (s) { return s.state === 'free'; }); })[0];
-  if (!state.day || !days.some(function (d) { return d.date === state.day; })) state.day = firstFree ? firstFree.date : (days[0] && days[0].date);
+  if (hasMgrs() && !state.manager && state.booking && state.booking.manager) state.manager = state.booking.manager;
+  if (hasMgrs() && state.manager && state.data.managers.indexOf(state.manager) < 0) state.manager = '';
+  pickFirstDay(true);
   state.time = null;
   $('toDetails').disabled = true;
   renderAll();
@@ -513,7 +564,7 @@ function renderDays() {
   var box = $('days'); box.innerHTML = '';
   (state.data.days || []).forEach(function (d) {
     var p = parts(d.date);
-    var free = d.slots.filter(function (s) { return s.state === 'free'; }).length;
+    var free = d.slots.filter(slotFree).length;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'day';
     b.setAttribute('aria-pressed', d.date === state.day ? 'true' : 'false');
@@ -529,13 +580,15 @@ function renderSlots() {
   var box = $('slots'); box.innerHTML = '';
   var day = (state.data.days || []).filter(function (d) { return d.date === state.day; })[0];
   var visible = day ? day.slots.filter(function (s) { return s.state !== 'past'; }) : [];
-  $('slotNote').textContent = visible.some(function (s) { return s.state === 'free'; }) ? '' : t('noSlots');
+  $('slotNote').textContent = (hasMgrs() && !state.manager) || visible.some(slotFree) ? '' : t('noSlots');
   visible.forEach(function (s) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'slot';
     var mine = state.booking && state.booking.date === state.day && state.booking.time === s.time;
-    b.innerHTML = esc(fmtTime(s.time)) + (s.state === 'full' ? '<small>' + esc(t('full')) + '</small>' : mine ? '<small>' + esc(t('yourSlot')) + '</small>' : '');
-    b.disabled = s.state !== 'free';
+    if (hasMgrs()) mine = mine && state.booking.manager === state.manager;
+    var free = slotFree(s);
+    b.innerHTML = esc(fmtTime(s.time)) + (!free ? '<small>' + esc(t('full')) + '</small>' : mine ? '<small>' + esc(t('yourSlot')) + '</small>' : '');
+    b.disabled = !free;
     b.setAttribute('aria-pressed', s.time === state.time ? 'true' : 'false');
     b.onclick = function () {
       state.time = s.time;
@@ -559,7 +612,7 @@ function renderManage() { renderAll(); }
 /* ---------- actions ---------- */
 function showDetails() {
   if (!state.day || !state.time) return;
-  $('pickSummary').innerHTML = summaryHtml(state.day, state.time);
+  $('pickSummary').innerHTML = summaryHtml(state.day, state.time, state.manager);
   $('regFields').classList.toggle('hidden', !isOpen());
   document.querySelectorAll('.reqMark').forEach(function (el) { el.classList.toggle('hidden', !isOpen()); });
   if (state.data.vip) {
@@ -589,7 +642,7 @@ function submitBooking(ev) {
   btn.disabled = true; btn.textContent = t('sending');
   $('formErr').classList.add('hidden');
   apiPost({
-    action: 'book', v: TOKEN, date: state.day, time: state.time,
+    action: 'book', v: TOKEN, date: state.day, time: state.time, manager: state.manager,
     company: $('company').value.trim(), jobTitle: $('jobTitle').value.trim(),
     attendees: $('attendees').value, interests: $('interests').value.trim(), notes: $('notes').value.trim(),
     title: open ? $('rTitle').value.trim() : undefined, name: open ? $('rName').value.trim() : undefined,
@@ -615,8 +668,9 @@ function submitBooking(ev) {
     }
     if (res.days) { state.data.days = res.days; }
     var msg = res.error === 'SLOT_TAKEN' ? t('errTaken') : res.error === 'INVALID_SLOT' ? t('errSlot') : res.error === 'BUSY' ? t('errBusy')
-      : res.error === 'BAD_PHONE' ? t('errPhone') : res.error === 'MISSING_FIELDS' ? t('errRequired') : t('errGeneric');
-    if (res.error === 'SLOT_TAKEN' || res.error === 'INVALID_SLOT') {
+      : res.error === 'BAD_PHONE' ? t('errPhone') : res.error === 'MISSING_FIELDS' ? t('errRequired')
+      : res.error === 'NO_MANAGER' ? t('errNoManager') : t('errGeneric');
+    if (res.error === 'SLOT_TAKEN' || res.error === 'INVALID_SLOT' || res.error === 'NO_MANAGER') {
       state.time = null; $('toDetails').disabled = true; renderAll(); show('vChoose');
       $('slotNote').textContent = msg;
     } else {
@@ -651,7 +705,7 @@ function googleCalUrl(date, time) {
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     '&text=' + encodeURIComponent(t('calTitle')) +
     '&dates=' + toUtcStamp(date, time) + '/' + toUtcStamp(date, end) +
-    '&details=' + encodeURIComponent(t('calDesc')) +
+    '&details=' + encodeURIComponent(t('calDesc') + (state.booking && state.booking.manager ? ' ' + t('meetWith')(state.booking.manager) : '')) +
     '&location=' + encodeURIComponent('GOODWAY Booth 2E57, Hall 3, ' + EVENT.venueQuery);
 }
 function downloadIcs() {
@@ -665,7 +719,7 @@ function downloadIcs() {
     'DTSTART:' + toUtcStamp(b.date, b.time),
     'DTEND:' + toUtcStamp(b.date, end),
     'SUMMARY:' + t('calTitle'),
-    'DESCRIPTION:' + t('calDesc'),
+    'DESCRIPTION:' + t('calDesc') + (b.manager ? ' ' + t('meetWith')(b.manager) : ''),
     'LOCATION:GOODWAY Booth 2E57\\, Hall 3\\, Egypt International Exhibition Center',
     'BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t('calTitle'), 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'
@@ -678,6 +732,7 @@ function downloadIcs() {
 
 /* ---------- demo mode (no API URL yet) ---------- */
 var demoBooking = null;
+var DEMO_MGRS = ['Medhat El Shikeiri', 'Yasser Emam', 'Mostafa Morsy', 'Hany El Behery', 'Ahmed Mostafa'];
 function demoDays() {
   var dates = ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'];
   var out = [];
@@ -687,7 +742,8 @@ function demoDays() {
       var tm = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
       if (d === '2026-12-18' && m >= 690 && m < 750) continue; // Friday prayer
       var full = (d === '2026-12-17' && (tm === '11:00' || tm === '13:30')) || (d === '2026-12-19' && tm === '12:00');
-      slots.push({ time: tm, state: full ? 'full' : 'free' });
+      var busy = full ? ['Yasser Emam', 'Mostafa Morsy'] : (tm === '10:00' ? ['Medhat El Shikeiri'] : []);
+      slots.push({ time: tm, state: 'free', busy: busy });
     }
     out.push({ date: d, slots: slots });
   });
@@ -697,12 +753,12 @@ function demoInit() {
   return new Promise(function (res) {
     setTimeout(function () {
       if (params.get('demo') === 'open' && !TOKEN) {
-        return res({ ok: true, mode: 'open', bookingOpen: true, vip: null, booking: null, slotMinutes: 30, days: demoDays(),
+        return res({ ok: true, mode: 'open', bookingOpen: true, vip: null, booking: null, slotMinutes: 30, days: demoDays(), managers: DEMO_MGRS,
           contact: { whatsapp: '', persons: 'GOODWAY Team: +2 244822680' } });
       }
       res({ ok: true, mode: 'personal', bookingOpen: true,
         vip: { title: lang === 'ar' ? 'م.' : 'Eng.', name: lang === 'ar' ? 'أحمد علي' : 'Ahmed Ali', company: 'Al-Nour Industries', jobTitle: 'Production Manager', language: 'BOTH', salesRep: 'Eng. Mohamed Hassan' },
-        booking: demoBooking, slotMinutes: 30, days: demoDays(),
+        booking: demoBooking, slotMinutes: 30, days: demoDays(), managers: DEMO_MGRS,
         contact: { whatsapp: '', persons: 'GOODWAY Team: +2 244822680' } });
     }, 500);
   });
@@ -711,8 +767,9 @@ function demoPost(body) {
   return new Promise(function (res) {
     setTimeout(function () {
       if (body.action === 'book') {
-        if (!body.v && !String(body.phone || '').replace(/\D/g, '')) return res({ ok: false, error: 'BAD_PHONE' });
-        demoBooking = { id: 'BK-DEMO01', date: body.date, time: body.time };
+        if (params.get('demo') === 'open' && !body.v && !String(body.phone || '').replace(/\D/g, '')) return res({ ok: false, error: 'BAD_PHONE' });
+        if (!body.manager) return res({ ok: false, error: 'NO_MANAGER' });
+        demoBooking = { id: 'BK-DEMO01', date: body.date, time: body.time, manager: body.manager };
         res({ ok: true, booking: demoBooking, v: body.v || 'DEMO1234' });
       }
       else if (body.action === 'cancel') { demoBooking = null; res({ ok: true, cancelled: true }); }
